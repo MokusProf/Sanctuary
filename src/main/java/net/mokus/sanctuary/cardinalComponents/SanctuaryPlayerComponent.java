@@ -12,6 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import net.mokus.sanctuary.entity.DefenseEntity;
+import net.mokus.sanctuary.entity.SanctuaryEntities;
 import net.mokus.sanctuary.util.SanctuaryDamageSources;
 import net.mokus.sanctuary.util.SanctuaryMarkCheck;
 import org.ladysnake.cca.api.v3.component.Component;
@@ -20,7 +22,7 @@ import org.ladysnake.cca.api.v3.component.tick.ClientTickingComponent;
 import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 
 
-public class SanctuaryPlayerComponent implements Component, ServerTickingComponent, ClientTickingComponent, AutoSyncedComponent {
+public class SanctuaryPlayerComponent implements Component, ClientTickingComponent, AutoSyncedComponent {
     private final Player player;
 
     private boolean isBannedFromPiratePlace;
@@ -32,50 +34,6 @@ public class SanctuaryPlayerComponent implements Component, ServerTickingCompone
     public SanctuaryPlayerComponent(Player player) {
         this.player = player;
     }
-
-    //TBH, this is a bad way to do it, but I don't know how to do it better. If you know how please educate my stupid ass.
-
-    @Override
-    public void serverTick() {
-        PirateComponent pirateComponent = SanctuaryCComponents.PIRATE_COMPONENT.get(player.level());
-        PrisonComponent component = SanctuaryCComponents.PRISON.get(player.level());
-
-        if (isBannedFromPiratePlace){
-            if (pirateComponent.isEntityInRegion(player)){
-                Level level = player.level();
-                if (level.getGameTime() % 24 == 0){
-                    DamageSource damageSource = new DamageSource(
-                            level.registryAccess()
-                                    .lookupOrThrow(Registries.DAMAGE_TYPE)
-                                    .get(SanctuaryDamageSources.SANCTUARY_DAMAGE.identifier()).get()
-                    );
-
-                    player.hurtServer((ServerLevel) level,damageSource, 1.0f);
-                }
-                player.addEffect(new MobEffectInstance(MobEffects.GLOWING,10,0,true,true));
-            }
-        }
-
-        if (!component.isEntityInRegion(player)) return;
-
-        if (!SanctuaryMarkCheck.hasMark(player)){
-            Level level = player.level();
-            long time = level.getGameTime();
-
-            if (time % 5 == 0) {
-                DamageSource damageSource = new DamageSource(
-                        level.registryAccess()
-                                .lookupOrThrow(Registries.DAMAGE_TYPE)
-                                .get(SanctuaryDamageSources.SANCTUARY_DAMAGE.identifier()).get()
-                );
-
-                player.hurtServer((ServerLevel) level,damageSource, 2.0f);
-                spawnParticleLine((ServerLevel) level, component.getRegion().center().getCenter(), new Vec3(player.getX(),player.getY()+1,player.getZ()));
-            }
-        }
-    }
-
-
 
     @Override
     public void clientTick() {
@@ -106,8 +64,6 @@ public class SanctuaryPlayerComponent implements Component, ServerTickingCompone
         return this.isBannedFromPiratePlace;
     }
 
-
-
     public void setPendingRawDamage(float amount) {
         this.pendingRawDamage = amount;
         SanctuaryCComponents.SANCTUARY_PLAYER.sync(this.player);
@@ -137,21 +93,4 @@ public class SanctuaryPlayerComponent implements Component, ServerTickingCompone
         writeView.putBoolean("isBanned",this.isBannedFromPiratePlace);
         writeView.putFloat("pendingRawDamage", this.pendingRawDamage);
     }
-
-    private void spawnParticleLine(ServerLevel level, Vec3 from, Vec3 to) {
-        double distance = from.distanceTo(to);
-        int points = (int) Math.ceil(distance * 2);
-        if (points < 1) return;
-
-        DustParticleOptions purpleDust = new DustParticleOptions(14353404, 1.0f);
-
-        for (int i = 0; i <= points; i++) {
-            double t = (double) i / points;
-            double x = Mth.lerp(t, from.x, to.x);
-            double y = Mth.lerp(t, from.y, to.y) + 0.1;
-            double z = Mth.lerp(t, from.z, to.z);
-            level.sendParticles(purpleDust, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
-        }
-    }
-
 }

@@ -1,4 +1,4 @@
-package net.mokus.sanctuary.block;
+package net.mokus.sanctuary.block.beacons;
 
 
 import com.mojang.serialization.MapCodec;
@@ -13,7 +13,7 @@ import net.mokus.sanctuary.cardinalComponents.SanctuaryCComponents;
 import org.jspecify.annotations.Nullable;
 
 public class ModifiedBeaconBlock extends BaseEntityBlock {
-    public float SIZE = 55f;
+    public float SIZE = 55F;
 
     public ModifiedBeaconBlock(Properties settings) {
         super(settings);

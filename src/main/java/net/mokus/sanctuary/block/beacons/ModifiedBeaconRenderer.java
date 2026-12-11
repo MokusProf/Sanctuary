@@ -1,4 +1,4 @@
-package net.mokus.sanctuary.block;
+package net.mokus.sanctuary.block.beacons;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;

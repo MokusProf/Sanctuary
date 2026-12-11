@@ -28,4 +28,11 @@ public enum StrangeType {
         if (stack.is(ItemTags.HEAD_ARMOR) || stack.is(ItemTags.CHEST_ARMOR) || stack.is(ItemTags.LEG_ARMOR) || stack.is(ItemTags.FOOT_ARMOR)) return DAMAGE;
         return KILLS;
     }
+
+    public StrangeRank.RankGroup group() {
+        return switch (this) {
+            case BLOCKS, KILLS_AND_BLOCKS -> StrangeRank.RankGroup.TOOL;
+            default -> StrangeRank.RankGroup.WEAPON;
+        };
+    }
 }

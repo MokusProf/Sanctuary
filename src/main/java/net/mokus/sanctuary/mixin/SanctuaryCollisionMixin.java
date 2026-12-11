@@ -34,21 +34,12 @@ public interface SanctuaryCollisionMixin {
 
         List<VoxelShape> customShapes = new ArrayList<>();
 
-        if (!hasMark(player)) {
+        int mode = SanctuaryCComponents.PRISON.get(level).getMode();
+        if (!hasMark(player) && mode > 0) {
             SanctuaryRegion sanctuaryRegion = SanctuaryCComponents.PRISON.get(level).getRegion();
             VoxelShape sanctuaryShape = sanctuary$RegionShape(sanctuaryRegion, player, box);
             if (sanctuaryShape != null) {
                 customShapes.add(sanctuaryShape);
-            }
-        }
-
-
-        boolean bannedFromPiratePlace = SanctuaryCComponents.SANCTUARY_PLAYER.get(player).isBannedFromPiratePlace();
-        if (bannedFromPiratePlace) {
-            SanctuaryRegion pirateRegion = SanctuaryCComponents.PIRATE_COMPONENT.get(level).getRegion();
-            VoxelShape pirateShape = sanctuary$RegionShape(pirateRegion, player, box);
-            if (pirateShape != null) {
-                customShapes.add(pirateShape);
             }
         }
 

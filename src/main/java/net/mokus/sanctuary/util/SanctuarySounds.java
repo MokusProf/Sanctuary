@@ -9,6 +9,7 @@ import net.mokus.sanctuary.Sanctuary;
 public class SanctuarySounds {
 
     public static final SoundEvent SANCTUARY = registerSound("sanctuary");
+    public static final SoundEvent SANCTUARY_CHANGE = registerSound("sanctuary_change");
 
     private static SoundEvent registerSound(String id) {
         Identifier identifier = Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, id);

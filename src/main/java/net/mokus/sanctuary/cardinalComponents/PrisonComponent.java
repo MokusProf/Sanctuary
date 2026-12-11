@@ -1,5 +1,6 @@
 package net.mokus.sanctuary.cardinalComponents;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -18,6 +19,12 @@ public class PrisonComponent implements Component, AutoSyncedComponent {
     @Nullable
     private SanctuaryRegion region;
     private long startTick;
+    private long clientStartTick;
+    private int mode;
+    private int prevMode;
+    private long modeChangeTick;
+
+
 
     public PrisonComponent(Level world) {
         this.world = world;
@@ -75,7 +82,7 @@ public class PrisonComponent implements Component, AutoSyncedComponent {
     }
 
     public long getStartTick() {
-        return this.startTick;
+        return world.isClientSide() ? this.clientStartTick : this.startTick;
     }
 
     public void setStartTick(long tick) {
@@ -83,15 +90,42 @@ public class PrisonComponent implements Component, AutoSyncedComponent {
         this.sync();
     }
 
+    public int getMode(){
+        return this.mode;
+    }
+
+    public void setMode(int mode){
+        this.mode = mode;
+        this.sync();
+    }
+
+    public int getPrevMode() {
+        return prevMode;
+    }
+
+    public long getModeChangeTick() {
+        return modeChangeTick;
+    }
+
     @Override
     public void readData(ValueInput view) {
-        this.startTick = view.getLongOr("startTick", 0);
+        long readStart = view.getLongOr("startTick", 0);
+        if (world.isClientSide() && readStart != this.startTick) {
+            this.clientStartTick = Minecraft.getInstance().gui.getGuiTicks();
+        }
+        this.startTick = readStart;
         this.region = null;
         view.child("Region").ifPresent(regionView -> {
             long pos = regionView.getLongOr("Pos", 0L);
             float size = regionView.getFloatOr("Size", 0);
             this.region = new SanctuaryRegion(BlockPos.of(pos), size);
         });
+        int readMode = view.getIntOr("mode", 0);
+        if (world.isClientSide() && readMode != this.mode) {
+            this.prevMode = this.mode;
+            this.modeChangeTick = Minecraft.getInstance().gui.getGuiTicks();
+        }
+        this.mode = readMode;
     }
 
     @Override
@@ -102,5 +136,6 @@ public class PrisonComponent implements Component, AutoSyncedComponent {
             regionView.putLong("Pos", region.center().asLong());
             regionView.putFloat("Size", region.size());
         }
+        view.putInt("mode",this.mode);
     }
 }

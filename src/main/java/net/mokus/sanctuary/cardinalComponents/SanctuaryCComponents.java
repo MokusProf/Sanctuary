@@ -18,12 +18,6 @@ public class SanctuaryCComponents implements EntityComponentInitializer, WorldCo
                     PrisonComponent.class
             );
 
-    public static final ComponentKey<PirateComponent> PIRATE_COMPONENT =
-            ComponentRegistry.getOrCreate(
-                    Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "pirate_component"),
-                    PirateComponent.class
-            );
-
     public static final ComponentKey<SanctuaryPlayerComponent> SANCTUARY_PLAYER =
             ComponentRegistry.getOrCreate(
                     Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "sanctuary_player"),
@@ -36,15 +30,21 @@ public class SanctuaryCComponents implements EntityComponentInitializer, WorldCo
                     KillstreakComponent.class
             );
 
+    public static final ComponentKey<AnnouncmentComponent> ANNOUNCEMENT =
+            ComponentRegistry.getOrCreate(
+                    Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "announcement"),
+                    AnnouncmentComponent.class
+            );
+
     @Override
     public void registerEntityComponentFactories(EntityComponentFactoryRegistry registry) {
         registry.registerForPlayers(SANCTUARY_PLAYER,SanctuaryPlayerComponent::new, RespawnCopyStrategy.ALWAYS_COPY);
         registry.registerForPlayers(KILLSTREAK,KillstreakComponent::new, RespawnCopyStrategy.NEVER_COPY);
+        registry.registerForPlayers(ANNOUNCEMENT,AnnouncmentComponent::new, RespawnCopyStrategy.ALWAYS_COPY);
     }
 
     @Override
     public void registerWorldComponentFactories(WorldComponentFactoryRegistry registry) {
-        registry.register(PIRATE_COMPONENT,PirateComponent::new);
         registry.register(PRISON,PrisonComponent::new);
     }
 }

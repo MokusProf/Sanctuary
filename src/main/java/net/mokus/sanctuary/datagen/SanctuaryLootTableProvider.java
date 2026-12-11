@@ -17,5 +17,7 @@ public class SanctuaryLootTableProvider extends FabricBlockLootTableProvider {
         dropWhenSilkTouch(SanctuaryBlocks.GILDED_GLASS);
         dropWhenSilkTouch(SanctuaryBlocks.GILDED_GLASS_PANE);
         dropSelf(SanctuaryBlocks.GILDED_OBSIDIAN);
+        dropSelf(SanctuaryBlocks.MODIFIED_DIRT);
+        dropSelf(SanctuaryBlocks.GLINT_TABLE);
     }
 }

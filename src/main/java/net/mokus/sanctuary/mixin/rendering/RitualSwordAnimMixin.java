@@ -1,4 +1,4 @@
-package net.mokus.sanctuary.mixin;
+package net.mokus.sanctuary.mixin.rendering;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;

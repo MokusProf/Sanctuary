@@ -18,12 +18,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.mokus.sanctuary.Sanctuary;
-import net.mokus.sanctuary.block.ModifiedBeaconBlockEntity;
+import net.mokus.sanctuary.block.ModifiedDirt;
+import net.mokus.sanctuary.block.beacons.ModifiedBeaconBlockEntity;
 import net.mokus.sanctuary.block.SanctuaryBlocks;
 import net.mokus.sanctuary.networking.ScreenShakePacket;
 import net.mokus.sanctuary.util.SanctuarySounds;
 
-import javax.swing.*;
 import java.util.List;
 import java.util.UUID;
 
@@ -69,9 +69,8 @@ public class RitualSwordItem extends Item {
                     }
                     serverLevel.sendParticles(Sanctuary.SHOCKWAVE, pos.getX(),pos.getY() + 0.5f,pos.getZ(),1,0,0,0,0);
                     serverLevel.sendParticles(Sanctuary.SHOCKWAVEOS, pos.getX(),pos.getY() + 0.5f,pos.getZ(),1,0,0,0,0);
-                    serverLevel.playSound(null, pos, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 0.2f, 1.0f);
-                    serverLevel.playSound(null, pos, SanctuarySounds.SANCTUARY, SoundSource.PLAYERS, 32.0f, 1.0f);
-                    fuckoff(level, (Player) livingEntity);
+                    serverLevel.playSound(null, pos, SanctuarySounds.SANCTUARY, SoundSource.PLAYERS, 128.0f, 1.0f);
+                    fuckoff(level, livingEntity.getEyePosition());
                     ScreenShakePacket.send(serverLevel,livingEntity.getEyePosition(),256,2,60);
                     return true;
                 }
@@ -90,21 +89,21 @@ public class RitualSwordItem extends Item {
         return level.clip(clipContext);
     }
 
-    private void fuckoff(Level level, Player player){
+    private void fuckoff(Level level, Vec3 pos) {
         double radius = 60.0;
 
-        Vec3 origin = player.getEyePosition();
         List<LivingEntity> targets = level.getEntitiesOfClass(
                 LivingEntity.class,
-                new AABB(origin.add(-radius, -radius, -radius), origin.add(radius, radius, radius)),
+                new AABB(pos.add(-radius, -radius, -radius), pos.add(radius, radius, radius)),
                 LivingEntity::isAlive
         );
         for (LivingEntity target : targets) {
-            double distance = origin.distanceTo(target.getEyePosition());
+            double distance = pos.distanceTo(target.getEyePosition());
             if (distance <= radius) {
-                Vec3 knockbackDir = target.getEyePosition().subtract(origin).normalize();
-                Vec3 knockback = knockbackDir.multiply(10,15,10);
+                Vec3 knockbackDir = target.getEyePosition().subtract(pos).normalize();
+                Vec3 knockback = knockbackDir.multiply(10, 15, 10);
                 target.addDeltaMovement(knockback);
+                target.hurtMarked = true;
             }
         }
     }

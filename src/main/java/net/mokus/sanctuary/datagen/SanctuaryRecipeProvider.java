@@ -38,6 +38,15 @@ public class SanctuaryRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_gold", this.has(Items.GOLD_NUGGET))
                         .save(this.output);
 
+                shaped(RecipeCategory.BUILDING_BLOCKS,SanctuaryBlocks.GLINT_TABLE)
+                        .define('X', Items.ENCHANTING_TABLE)
+                        .define('#', Items.AMETHYST_SHARD)
+                        .pattern(" # ")
+                        .pattern("#X#")
+                        .pattern(" # ")
+                        .unlockedBy("has_enchanting_table", this.has(Items.ENCHANTING_TABLE))
+                        .save(this.output);
+
                 stainedGlassPaneFromStainedGlass(SanctuaryBlocks.GILDED_GLASS_PANE,SanctuaryBlocks.GILDED_GLASS);
             }
         };

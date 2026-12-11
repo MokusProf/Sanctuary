@@ -5,12 +5,23 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DamageSourceMixin",
+    "EnchantmentHelperMixin",
     "ItemStackMixin",
     "SanctuaryCollisionMixin"
   ],
   "client": [
-    "RitualSwordAnimMixin",
-    "ScreenShakeMixin"
+    "ScreenShakeMixin",
+    "accessor.BufferSourceAccessor",
+    "BufferSourceMixin",
+    "rendering.glint.EquipmentLayerRendererMixin",
+    "rendering.glint.ItemModelResolverMixin",
+    "rendering.glint.ItemRendererMixin",
+    "accessor.ItemStackRenderStateAccessor",
+    "accessor.LayerRenderStateAccessor",
+    "rendering.LayerRenderStateMixin",
+    "rendering.glint.ShieldSpecialRendererMixin",
+    "rendering.glint.TridentSpecialRendererMixin",
+    "rendering.RitualSwordAnimMixin"
   ],
   "injectors": {
     "defaultRequire": 1

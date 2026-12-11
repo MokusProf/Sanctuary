@@ -18,23 +18,26 @@ import java.util.function.Function;
 
 public class SanctuaryItems {
 
-//    public static final ResourceKey<CreativeModeTab> ATE_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "ate_item_group"));
-//    public static final CreativeModeTab ATE_ITEM = FabricItemGroup.builder()
-//            .icon(() -> new ItemStack(SanctuaryItems.EMBLEM))
-//            .title(Component.translatable("buildGroup.sanctuary_items"))
-//            .build();
+    public static final ResourceKey<CreativeModeTab> ATE_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "ate_item_group"));
+    public static final CreativeModeTab ATE_ITEM = FabricItemGroup.builder()
+            .icon(() -> new ItemStack(SanctuaryItems.EMBLEM))
+            .title(Component.translatable("buildGroup.sanctuary_items"))
+            .build();
 
     public static final Item RITUAL_SWORD = registerItem("ritual_sword",
-            settings -> new RitualSwordItem(settings.fireResistant().sword(ToolMaterial.DIAMOND, 4, -2.7F)), null);
+            settings -> new RitualSwordItem(settings.fireResistant().sword(ToolMaterial.DIAMOND, 4, -2.7F)), ATE_KEY);
 
     public static final Item EMBLEM = registerItem("emblem",
-            settings -> new EmblemItem(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1)), null);
+            settings -> new EmblemItem(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1)), ATE_KEY);
+
+    public static final Item BOOK_OF_DOMINATION = registerItem("book_of_domination",
+            settings -> new BookOfDomination(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1)), ATE_KEY);
 
     public static final Item STRANGIFIER = registerItem("strangifier",
-            settings -> new Strangifier(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)), CreativeModeTabs.COMBAT);
+            settings -> new Strangifier(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)), ATE_KEY);
 
     public static final Item KILLSTREAK_KIT = registerItem("killstreak_kit",
-            settings -> new KillstreakKit(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)), CreativeModeTabs.COMBAT);
+            settings -> new KillstreakKit(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)),ATE_KEY);
 
 
     private static Item registerItem(String name, Function<Item.Properties, Item> factory, @Nullable ResourceKey<CreativeModeTab> group) {
@@ -48,6 +51,6 @@ public class SanctuaryItems {
     }
 
     public static void init(){
-//        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ATE_KEY, ATE_ITEM);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ATE_KEY, ATE_ITEM);
     }
 }

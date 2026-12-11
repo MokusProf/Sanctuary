@@ -3,7 +3,7 @@
   "id": "sanctuary",
   "version": "${version}",
   "name": "Sanctuary",
-  "description": "We got kills to farm",
+  "description": "Got well Soon",
   "authors": [
     "_Mokus",
     "vred"
@@ -30,16 +30,16 @@
     "sanctuary.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=0.15.11",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}"
   },
   "custom": {
     "cardinal-components": [
-      "sanctuary:pirate_component",
       "sanctuary:sanctuary_player",
       "sanctuary:prison",
-      "sanctuary:killstreak"
+      "sanctuary:killstreak",
+      "sanctuary:announcement"
     ]
   }
 }

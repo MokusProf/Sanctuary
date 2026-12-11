@@ -40,4 +40,5 @@ public class KillstreakComponent implements Component, AutoSyncedComponent {
     public void writeData(ValueOutput writeView) {
         writeView.putInt("kills", this.kills);
     }
+
 }

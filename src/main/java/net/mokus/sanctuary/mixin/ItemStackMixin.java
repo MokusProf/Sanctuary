@@ -28,7 +28,7 @@ public abstract class ItemStackMixin {
         MutableComponent result;
 
         if (data != null) {
-            StrangeRank rank = data.rank();
+            StrangeRank rank = data.rank(self);
             String text = rank.title + " " + (streak != null ? "Killstreak " : "") + name;
             result = rank.style(text);
         } else {
@@ -41,5 +41,11 @@ public abstract class ItemStackMixin {
         }
 
         cir.setReturnValue(result);
+    }
+
+    @Inject(method = "hasFoil", at = @At("RETURN"), cancellable = true)
+    private void sanctuary$fuckVanillaGlint(CallbackInfoReturnable<Boolean> cir) {
+        ItemStack self = (ItemStack) (Object) this;
+        if (self.has(SanctuaryDataComponents.GLINT_COLOR)) cir.setReturnValue(false);
     }
 }

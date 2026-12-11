@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.mokus.sanctuary.Sanctuary;
+import net.mokus.sanctuary.block.beacons.ModifiedBeaconBlockEntity;
 
 public class SanctuaryBlockEntities {
 

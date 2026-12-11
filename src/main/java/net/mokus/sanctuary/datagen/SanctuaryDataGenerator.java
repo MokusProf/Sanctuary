@@ -14,6 +14,7 @@ public class SanctuaryDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(SanctuaryDamageTagProvider::new);
         pack.addProvider(SanctuaryRecipeProvider::new);
         pack.addProvider(SanctuaryLootTableProvider::new);
-        pack.addProvider(SanctuaryTagProvider::new);
+        pack.addProvider(SanctuaryBlockTagProvider::new);
+        pack.addProvider(SanctuaryItemTagProvider::new);
     }
 }

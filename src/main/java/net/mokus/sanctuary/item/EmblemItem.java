@@ -40,7 +40,7 @@ public class EmblemItem extends Item {
         super.appendHoverText(itemStack, tooltipContext, tooltipDisplay, consumer, tooltipFlag);
         OwnerData data = itemStack.get(SanctuaryDataComponents.EMBLEM_OWNER);
         if (data != null) {
-            consumer.accept(Component.literal(data.name()).withStyle(ChatFormatting.WHITE));
+            consumer.accept(Component.literal(data.name()).withStyle(ChatFormatting.GRAY));
         }
     }
 }

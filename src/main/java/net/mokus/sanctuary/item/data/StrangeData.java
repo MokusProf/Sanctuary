@@ -5,7 +5,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
 import net.mokus.sanctuary.item.strange.StrangeRank;
+import net.mokus.sanctuary.item.strange.StrangeType;
 
 public record StrangeData(String name, int killCount, int blocksMined, float damageAbsorbed) {
     public static final Codec<StrangeData> CODEC = RecordCodecBuilder.create(inst -> inst.group(
@@ -35,7 +37,7 @@ public record StrangeData(String name, int killCount, int blocksMined, float dam
         return killCount + blocksMined + (int) damageAbsorbed;
     }
 
-    public StrangeRank rank() {
-        return StrangeRank.forKills(score());
+    public StrangeRank rank(ItemStack stack) {
+        return StrangeRank.forKills(score(), StrangeType.of(stack).group());
     }
 }

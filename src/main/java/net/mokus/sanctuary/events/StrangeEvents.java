@@ -19,6 +19,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.mokus.sanctuary.cardinalComponents.KillstreakComponent;
 import net.mokus.sanctuary.cardinalComponents.SanctuaryCComponents;
 import net.mokus.sanctuary.item.data.StrangeData;
+import net.mokus.sanctuary.item.strange.StrangeRank;
 import net.mokus.sanctuary.item.strange.StrangeType;
 import net.mokus.sanctuary.util.SanctuaryDataComponents;
 
@@ -28,19 +29,22 @@ public class StrangeEvents {
     };
 
     public static void announceRankUp(ServerPlayer player, ItemStack stack, StrangeData old, StrangeData updated) {
-        if (updated.rank() == old.rank()) return;
+        StrangeRank newRank = updated.rank(stack);
+        if (newRank == old.rank(stack)) return;
 
         Component itemName = stack.has(DataComponents.CUSTOM_NAME)
                 ? stack.get(DataComponents.CUSTOM_NAME)
                 : Component.literal(old.name());
 
-        player.level().getServer().getPlayerList().broadcastSystemMessage(
-                Component.literal(player.getName().getString() + "'s ")
-                        .append(itemName)
-                        .append(Component.literal(" has reached a new rank: "))
-                        .append(Component.literal(updated.rank().title)
-                                .withStyle(style -> style.withColor(updated.rank().color))),
-                true);
+        Component message = Component.literal(player.getName().getString() + "'s ")
+                .append(itemName)
+                .append(Component.literal(" has reached a new rank: "))
+                .append(newRank.style(newRank.title));
+
+        for (ServerPlayer p : player.level().getServer().getPlayerList().getPlayers()) {
+            if (!SanctuaryCComponents.ANNOUNCEMENT.get(p).hasAnnouncements()) continue;
+            p.sendSystemMessage(message, true);
+        }
     }
 
     public static void onDamageAbsorbed(ServerPlayer player, float absorbed) {

@@ -4,5 +4,11 @@
     "sounds": [
       "sanctuary:sanctuary"
     ]
+  },
+  "sanctuary_change": {
+    "subtitle": "sounds.sanctuary.sanctuary_change",
+    "sounds": [
+      "sanctuary:sanctuary_change"
+    ]
   }
 }

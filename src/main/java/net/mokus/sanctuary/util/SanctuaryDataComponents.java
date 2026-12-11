@@ -6,7 +6,9 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
 import net.mokus.sanctuary.Sanctuary;
+import net.mokus.sanctuary.glint.GlintData;
 import net.mokus.sanctuary.item.data.OwnerData;
 import net.mokus.sanctuary.item.data.StrangeData;
 
@@ -31,6 +33,20 @@ public class SanctuaryDataComponents {
             Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "killstreak"),
             DataComponentType.<Integer>builder().persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    public static final DataComponentType<Integer> BOD = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "bod"),
+            DataComponentType.<Integer>builder().persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
+    public static final DataComponentType<GlintData> GLINT_COLOR = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(Sanctuary.MOD_ID, "glint_color"),
+            DataComponentType.<GlintData>builder()
+                    .persistent(GlintData.CODEC)
+                    .networkSynchronized(GlintData.STREAM_CODEC)
+                    .build());
 
     public static void init() {
     }
